@@ -1,0 +1,136 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 375" width="900" height="375" role="img" aria-label="Ciclo animado do Filtro de Kalman 1D: Predição e Correção com Forma de Joseph">
+  <defs>
+    <linearGradient id="cycBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#09101d"/>
+      <stop offset="100%" stop-color="#111b2e"/>
+    </linearGradient>
+    <linearGradient id="predGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#172554"/>
+      <stop offset="100%" stop-color="#0f1d3a"/>
+    </linearGradient>
+    <linearGradient id="updGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#064e3b"/>
+      <stop offset="100%" stop-color="#0b2829"/>
+    </linearGradient>
+    <filter id="glowNode" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="3" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <marker id="arrowCyan" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#38bdf8"/>
+    </marker>
+    <marker id="arrowGreen" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#34d399"/>
+    </marker>
+    <marker id="arrowAmber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#f59e0b"/>
+    </marker>
+  </defs>
+
+  <style>
+    .title { font: 700 17px 'Segoe UI', system-ui, sans-serif; fill: #f8fafc; }
+    .sub   { font: 400 12px 'Segoe UI', system-ui, sans-serif; fill: #94a3b8; }
+    .box-h { font: 700 14.5px 'Segoe UI', system-ui, sans-serif; fill: #f8fafc; }
+    .box-p { font: 400 11.5px 'Segoe UI', system-ui, sans-serif; fill: #cbd5e1; }
+    .eq    { font: 600 12.5px 'JetBrains Mono', ui-monospace, monospace; fill: #e0f2fe; }
+    .eq-g  { font: 600 12.5px 'JetBrains Mono', ui-monospace, monospace; fill: #d1fae5; }
+    .pill  { font: 700 10.5px 'JetBrains Mono', ui-monospace, monospace; fill: #fde68a; }
+    .pill-c{ font: 700 10.5px 'JetBrains Mono', ui-monospace, monospace; fill: #7dd3fc; }
+    .lbl   { font: 600 11px 'Segoe UI', system-ui, sans-serif; fill: #94a3b8; }
+
+    .flow-cyan  { stroke-dasharray: 7 5; animation: flow 1.6s linear infinite; }
+    .flow-green { stroke-dasharray: 7 5; animation: flow 1.8s linear infinite; }
+    .flow-amber { stroke-dasharray: 6 4; animation: flow 1.3s linear infinite; }
+    @keyframes flow {
+      from { stroke-dashoffset: 24; }
+      to   { stroke-dashoffset: 0; }
+    }
+  </style>
+
+  <!-- Outer Card -->
+  <rect x="0.75" y="0.75" width="898.5" height="373.5" rx="16" fill="url(#cycBg)" stroke="#1e293b" stroke-width="1.5"/>
+
+  <!-- Header -->
+  <text x="28" y="34" class="title">Ciclo Recursivo do Filtro de Kalman 1D (v1.0)</text>
+  <text x="28" y="53" class="sub">A cada nova amostra k, o filtro prevê o próximo valor e corrige ponderando pela incerteza</text>
+
+  <!-- Sensor Input Badge (Top Right) -->
+  <g transform="translate(555, 68)">
+    <rect x="0" y="0" width="230" height="44" rx="10" fill="#2b1b0e" stroke="#f59e0b" stroke-width="1.3"/>
+    <text x="115" y="19" text-anchor="middle" class="box-h" style="fill:#fcd34d;font-size:13px">📡 Leitura do Sensor (z_k)</text>
+    <text x="115" y="35" text-anchor="middle" class="box-p" style="fill:#fde68a;font-size:10.5px">Dado bruto com ruído de variância R</text>
+  </g>
+
+  <!-- Arrow: Sensor -> Correction -->
+  <path id="pathSensor" class="flow-amber" d="M 670 112 L 670 144" fill="none" stroke="#f59e0b" stroke-width="2.2" marker-end="url(#arrowAmber)"/>
+  <circle r="4" fill="#fbbf24" filter="url(#glowNode)">
+    <animateMotion dur="1.4s" repeatCount="indefinite"><mpath href="#pathSensor"/></animateMotion>
+  </circle>
+
+  <!-- ETAPA 1: PREDIÇÃO (Left Box) -->
+  <g transform="translate(46, 146)">
+    <rect x="0" y="0" width="336" height="148" rx="14" fill="url(#predGrad)" stroke="#38bdf8" stroke-width="1.6"/>
+    <rect x="16" y="14" width="166" height="22" rx="6" fill="#0c4a6e"/>
+    <text x="26" y="29" class="pill-c">ETAPA 1 • PREDIÇÃO</text>
+    <text x="16" y="55" class="box-h">Projeta o estado (a priori)</text>
+    <text x="16" y="73" class="box-p">"Mantém a última estimativa e soma a incerteza Q"</text>
+
+    <rect x="16" y="84" width="304" height="50" rx="8" fill="#091529" stroke="#1e3a8a"/>
+    <text x="28" y="104" class="eq">x̂⁻_k = x̂_{k-1}</text>
+    <text x="28" y="124" class="eq">P⁻_k = P_{k-1} + Q</text>
+
+    <!-- Q badge -->
+    <rect x="210" y="14" width="110" height="22" rx="6" fill="#1e293b" stroke="#38bdf8" stroke-opacity="0.5"/>
+    <text x="265" y="29" text-anchor="middle" class="pill-c">Entra: Q</text>
+  </g>
+
+  <!-- ETAPA 2: CORREÇÃO / ATUALIZAÇÃO (Right Box) -->
+  <g transform="translate(476, 146)">
+    <rect x="0" y="0" width="380" height="148" rx="14" fill="url(#updGrad)" stroke="#34d399" stroke-width="1.6"/>
+    <rect x="16" y="14" width="176" height="22" rx="6" fill="#065f46"/>
+    <text x="26" y="29" class="pill" style="fill:#6ee7b7">ETAPA 2 • CORREÇÃO</text>
+    <text x="16" y="53" class="box-h">Ajusta com o sensor (a posteriori)</text>
+
+    <rect x="16" y="64" width="348" height="72" rx="8" fill="#061d1c" stroke="#0f766e"/>
+    <text x="28" y="82"  class="eq-g">y_k = z_k - x̂⁻_k            (Resíduo)</text>
+    <text x="28" y="99"  class="eq-g">K_k = P⁻_k / (P⁻_k + R)     (Ganho)</text>
+    <text x="28" y="115" class="eq-g">x̂_k = x̂⁻_k + K_k · y_k      (Estimativa)</text>
+    <text x="28" y="131" class="eq-g">P_k = (1-K)²P⁻ + K²R        (Joseph)</text>
+
+    <!-- R badge -->
+    <rect x="254" y="14" width="110" height="22" rx="6" fill="#1c2a27" stroke="#f59e0b" stroke-opacity="0.7"/>
+    <text x="309" y="29" text-anchor="middle" class="pill">Entra: R</text>
+  </g>
+
+  <!-- Arrow: Prediction -> Correction -->
+  <path id="pathPredToUpd" class="flow-cyan" d="M 382 220 L 472 220" fill="none" stroke="#38bdf8" stroke-width="2.5" marker-end="url(#arrowCyan)"/>
+  <text x="427" y="208" text-anchor="middle" class="lbl" style="fill:#7dd3fc">x̂⁻_k, P⁻_k</text>
+  <circle r="4.5" fill="#38bdf8" filter="url(#glowNode)">
+    <animateMotion dur="1.8s" repeatCount="indefinite"><mpath href="#pathPredToUpd"/></animateMotion>
+  </circle>
+
+  <!-- Feedback Loop Arrow: Correction -> Output -> Next Step Prediction -->
+  <path id="pathFeedback" class="flow-green"
+    d="M 666 294 L 666 334 L 214 334 L 214 298"
+    fill="none" stroke="#34d399" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#arrowGreen)"/>
+  <circle r="4.5" fill="#34d399" filter="url(#glowNode)">
+    <animateMotion dur="3.4s" repeatCount="indefinite"><mpath href="#pathFeedback"/></animateMotion>
+  </circle>
+
+  <!-- Bottom Feedback Output Pill -->
+  <g transform="translate(306, 316)">
+    <rect x="0" y="0" width="286" height="36" rx="18" fill="#0a2420" stroke="#34d399" stroke-width="1.2"/>
+    <text x="143" y="22" text-anchor="middle" class="eq-g" style="font-size:12px">Saída limpa: x̂_k, P_k  →  Passo k+1</text>
+  </g>
+
+  <!-- Initial State Note (Top Left) -->
+  <g transform="translate(46, 74)">
+    <rect x="0" y="0" width="265" height="42" rx="10" fill="#131c31" stroke="#334155"/>
+    <text x="132" y="18" text-anchor="middle" class="box-p" style="fill:#e2e8f0;font-weight:600">Estado Inicial (k = 0)</text>
+    <text x="132" y="34" text-anchor="middle" class="box-p" style="font-size:10.5px;fill:#94a3b8">Manual (x0, P0) ou AUTO (x1=z1, P1=R)</text>
+  </g>
+  <path class="flow-cyan" d="M 178 116 L 178 142" fill="none" stroke="#38bdf8" stroke-width="2" marker-end="url(#arrowCyan)"/>
+</svg>

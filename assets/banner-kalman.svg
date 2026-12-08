@@ -1,0 +1,161 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 260" width="900" height="260" role="img" aria-label="Banner animado Filtro de Kalman 1D v1.0">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#070d19"/>
+      <stop offset="55%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#13223b"/>
+    </linearGradient>
+
+    <linearGradient id="cyanGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#06b6d4"/>
+      <stop offset="50%" stop-color="#38bdf8"/>
+      <stop offset="100%" stop-color="#34d399"/>
+    </linearGradient>
+
+    <linearGradient id="noiseGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#f97316" stop-opacity="0.25"/>
+      <stop offset="50%" stop-color="#fb7185" stop-opacity="0.65"/>
+      <stop offset="100%" stop-color="#f59e0b" stop-opacity="0.35"/>
+    </linearGradient>
+
+    <linearGradient id="scanGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#38bdf8" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#38bdf8" stop-opacity="0"/>
+    </linearGradient>
+
+    <filter id="glowCyan" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="3.5" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+
+    <pattern id="grid" width="36" height="36" patternUnits="userSpaceOnUse">
+      <path d="M 36 0 L 0 0 0 36" fill="none" stroke="#1e293b" stroke-width="0.9"/>
+    </pattern>
+
+    <clipPath id="cardClip">
+      <rect x="0" y="0" width="900" height="260" rx="18"/>
+    </clipPath>
+  </defs>
+
+  <style>
+    .title { font: 800 38px 'Segoe UI', system-ui, -apple-system, sans-serif; fill: #f8fafc; letter-spacing: -0.5px; }
+    .subtitle { font: 400 15.5px 'Segoe UI', system-ui, -apple-system, sans-serif; fill: #94a3b8; }
+    .badge-txt { font: 700 11px 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace; fill: #38bdf8; letter-spacing: 0.9px; }
+    .meta-txt { font: 600 12px 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace; fill: #cbd5e1; }
+    .legend-txt { font: 600 11px 'Segoe UI', system-ui, sans-serif; fill: #94a3b8; }
+
+    .kalman-line {
+      stroke-dasharray: 980;
+      stroke-dashoffset: 980;
+      animation: drawWave 6s ease-in-out infinite;
+    }
+    .noise-line {
+      stroke-dasharray: 6 5;
+      animation: dashFlow 2.4s linear infinite;
+    }
+    .pulse-dot {
+      animation: pulseRing 2s ease-out infinite;
+      transform-origin: center;
+    }
+    .scan-bar {
+      animation: scanMove 6s ease-in-out infinite;
+    }
+
+    @keyframes drawWave {
+      0%   { stroke-dashoffset: 980; opacity: 0.35; }
+      65%  { stroke-dashoffset: 0;   opacity: 1; }
+      88%  { stroke-dashoffset: 0;   opacity: 1; }
+      100% { stroke-dashoffset: 0;   opacity: 0.25; }
+    }
+    @keyframes dashFlow {
+      from { stroke-dashoffset: 22; }
+      to   { stroke-dashoffset: 0; }
+    }
+    @keyframes scanMove {
+      0%   { transform: translateX(-160px); }
+      70%  { transform: translateX(920px); }
+      100% { transform: translateX(920px); }
+    }
+    @keyframes pulseRing {
+      0%   { opacity: 0.95; }
+      50%  { opacity: 0.35; }
+      100% { opacity: 0.95; }
+    }
+  </style>
+
+  <g clip-path="url(#cardClip)">
+    <!-- Background -->
+    <rect width="900" height="260" fill="url(#bgGrad)"/>
+    <rect width="900" height="260" fill="url(#grid)" opacity="0.65"/>
+
+    <!-- Subtle radar scan sweep -->
+    <rect class="scan-bar" x="0" y="0" width="140" height="260" fill="url(#scanGrad)"/>
+
+    <!-- Ambient glow orbs -->
+    <circle cx="770" cy="60" r="140" fill="#06b6d4" opacity="0.08"/>
+    <circle cx="140" cy="240" r="130" fill="#34d399" opacity="0.06"/>
+
+    <!-- Noisy background signal -->
+    <path class="noise-line"
+      d="M 0 198 L 30 170 L 60 222 L 90 158 L 120 212 L 150 164 L 180 218 L 210 148 L 240 205 L 270 155 L 300 215 L 330 142 L 360 196 L 390 138 L 420 208 L 450 150 L 480 210 L 510 145 L 540 198 L 570 130 L 600 190 L 630 135 L 660 194 L 690 140 L 720 184 L 750 120 L 780 178 L 810 126 L 840 180 L 870 132 L 900 165"
+      fill="none" stroke="url(#noiseGrad)" stroke-width="1.8" stroke-linejoin="round"/>
+
+    <!-- Smooth Kalman filtered curve -->
+    <path id="heroKalmanPath" class="kalman-line"
+      d="M 0 195 C 90 192, 145 186, 225 180 C 315 174, 380 168, 465 172 C 555 176, 620 164, 710 156 C 785 150, 845 148, 900 144"
+      fill="none" stroke="url(#cyanGrad)" stroke-width="3.6" stroke-linecap="round" filter="url(#glowCyan)"/>
+
+    <!-- Moving glowing tracker dot along Kalman curve -->
+    <circle r="5.5" fill="#e0f2fe" filter="url(#glowCyan)">
+      <animateMotion dur="6s" repeatCount="indefinite" keyPoints="0;1;1" keyTimes="0;0.65;1" calcMode="spline" keySplines="0.42 0 0.58 1; 0 0 1 1">
+        <mpath href="#heroKalmanPath"/>
+      </animateMotion>
+    </circle>
+    <circle r="11" fill="none" stroke="#38bdf8" stroke-width="1.5" opacity="0.7">
+      <animateMotion dur="6s" repeatCount="indefinite" keyPoints="0;1;1" keyTimes="0;0.65;1" calcMode="spline" keySplines="0.42 0 0.58 1; 0 0 1 1">
+        <mpath href="#heroKalmanPath"/>
+      </animateMotion>
+      <animate attributeName="r" values="6;15;6" dur="1.8s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0.85;0.05;0.85" dur="1.8s" repeatCount="indefinite"/>
+    </circle>
+
+    <!-- Top Badge -->
+    <g transform="translate(46, 36)">
+      <rect x="0" y="0" width="388" height="26" rx="13" fill="#0c253a" stroke="#0284c7" stroke-width="1"/>
+      <circle class="pulse-dot" cx="15" cy="13" r="4" fill="#34d399"/>
+      <text x="27" y="17" class="badge-txt">VERSÃO 1.0 • GAWK MPFR 128-BIT • FORMA DE JOSEPH</text>
+    </g>
+
+    <!-- Main Title & Subtitle -->
+    <text x="46" y="108" class="title">Filtro de Kalman 1D</text>
+    <text x="46" y="136" class="subtitle">Estimação ótima de estado e filtragem de ruído em áudio, sensores e engenharia.</text>
+
+    <!-- Bottom Metadata Pills -->
+    <g transform="translate(46, 208)">
+      <rect x="0" y="0" width="184" height="28" rx="8" fill="#0f1e33" stroke="#1e3a5f" stroke-width="1"/>
+      <text x="14" y="18" class="meta-txt">⚡ Criado por FelipePF</text>
+
+      <rect x="196" y="0" width="194" height="28" rx="8" fill="#0f1e33" stroke="#1e3a5f" stroke-width="1"/>
+      <text x="210" y="18" class="meta-txt">🎛️ Menu Interativo + CLI</text>
+
+      <rect x="402" y="0" width="188" height="28" rx="8" fill="#0f1e33" stroke="#1e3a5f" stroke-width="1"/>
+      <text x="416" y="18" class="meta-txt">📊 Exportação CSV + RMS</text>
+    </g>
+
+    <!-- Mini Legend Top Right -->
+    <g transform="translate(650, 36)">
+      <rect x="0" y="0" width="210" height="58" rx="10" fill="#0b1526" fill-opacity="0.88" stroke="#1e293b" stroke-width="1"/>
+      <line x1="14" y1="20" x2="40" y2="20" stroke="#fb7185" stroke-width="2" stroke-dasharray="5 3"/>
+      <text x="48" y="24" class="legend-txt">Sinal Bruto (Sensor z_k)</text>
+      <line x1="14" y1="41" x2="40" y2="41" stroke="#38bdf8" stroke-width="3" stroke-linecap="round"/>
+      <text x="48" y="45" class="legend-txt">Estimativa Kalman (x̂_k)</text>
+    </g>
+
+    <!-- Outer Border -->
+    <rect x="0.75" y="0.75" width="898.5" height="258.5" rx="17.5" fill="none" stroke="#1e3a5f" stroke-width="1.5"/>
+  </g>
+</svg>

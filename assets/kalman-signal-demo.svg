@@ -1,0 +1,172 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 390" width="900" height="390" role="img" aria-label="Simulação animada do Filtro de Kalman 1D reduzindo ruído em 63.8%">
+  <defs>
+    <linearGradient id="chartBg" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#0b1220"/>
+      <stop offset="100%" stop-color="#0f172a"/>
+    </linearGradient>
+    <linearGradient id="bandGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.24"/>
+      <stop offset="100%" stop-color="#34d399" stop-opacity="0.14"/>
+    </linearGradient>
+    <linearGradient id="kalmanStroke" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="100%" stop-color="#34d399"/>
+    </linearGradient>
+    <filter id="glow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="2.8" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <clipPath id="plotReveal">
+      <rect x="70" y="70" width="0" height="230">
+        <animate attributeName="width" values="0;795;795;0" keyTimes="0;0.68;0.92;1" dur="7.5s" repeatCount="indefinite"/>
+      </rect>
+    </clipPath>
+  </defs>
+
+  <style>
+    .h1 { font: 700 16px 'Segoe UI', system-ui, sans-serif; fill: #f1f5f9; }
+    .sub { font: 400 12px 'Segoe UI', system-ui, sans-serif; fill: #94a3b8; }
+    .axis { font: 500 11px 'JetBrains Mono', ui-monospace, monospace; fill: #64748b; }
+    .leg { font: 600 11.5px 'Segoe UI', system-ui, sans-serif; fill: #cbd5e1; }
+    .kpi-lbl { font: 600 10.5px 'Segoe UI', system-ui, sans-serif; fill: #94a3b8; letter-spacing: 0.4px; }
+    .kpi-val { font: 700 15px 'JetBrains Mono', ui-monospace, monospace; fill: #f8fafc; }
+    .kpi-good { font: 700 15px 'JetBrains Mono', ui-monospace, monospace; fill: #34d399; }
+    .kpi-cyan { font: 700 15px 'JetBrains Mono', ui-monospace, monospace; fill: #38bdf8; }
+    .kpi-warn { font: 700 15px 'JetBrains Mono', ui-monospace, monospace; fill: #fb7185; }
+
+    .kalman-draw {
+      stroke-dasharray: 800;
+      stroke-dashoffset: 800;
+      animation: drawEst 7.5s linear infinite;
+    }
+    @keyframes drawEst {
+      0%   { stroke-dashoffset: 800; }
+      68%  { stroke-dashoffset: 0; }
+      92%  { stroke-dashoffset: 0; }
+      100% { stroke-dashoffset: 800; }
+    }
+  </style>
+
+  <!-- Card Container -->
+  <rect x="0.75" y="0.75" width="898.5" height="388.5" rx="16" fill="url(#chartBg)" stroke="#1e293b" stroke-width="1.5"/>
+
+  <!-- Title -->
+  <text x="28" y="34" class="h1">Simulação Real: Sinal Ruidoso (z_k) vs. Estimativa Kalman (x̂_k) e Incerteza (±2√P)</text>
+  <text x="28" y="53" class="sub">Modelo 1D revisado (Q = 0.20, R = 30.25, P0 = 30.0) • A faixa sombreada estreita conforme o filtro ganha confiança</text>
+
+  <!-- Legend -->
+  <g transform="translate(490, 56)">
+    <line x1="0" y1="6" x2="20" y2="6" stroke="#22c55e" stroke-width="2" stroke-dasharray="4 3"/>
+    <text x="25" y="10" class="leg">Sinal Real</text>
+
+    <circle cx="105" cy="6" r="3.5" fill="#fb7185"/>
+    <text x="115" y="10" class="leg">Sensor (z_k)</text>
+
+    <line x1="205" y1="6" x2="225" y2="6" stroke="#38bdf8" stroke-width="3" stroke-linecap="round"/>
+    <text x="230" y="10" class="leg">Kalman (x̂_k)</text>
+
+    <rect x="322" y="0" width="14" height="12" rx="3" fill="#38bdf8" fill-opacity="0.28" stroke="#38bdf8" stroke-opacity="0.5"/>
+    <text x="342" y="10" class="leg">±2√P</text>
+  </g>
+
+  <!-- Plot Area Grid -->
+  <g stroke="#1e293b" stroke-width="1">
+    <line x1="75" y1="80"  x2="855" y2="80"/>
+    <line x1="75" y1="132.5" x2="855" y2="132.5"/>
+    <line x1="75" y1="185" x2="855" y2="185" stroke="#334155" stroke-dasharray="4 4"/>
+    <line x1="75" y1="237.5" x2="855" y2="237.5"/>
+    <line x1="75" y1="290" x2="855" y2="290" stroke="#334155"/>
+
+    <line x1="75"  y1="80" x2="75"  y2="290" stroke="#334155"/>
+    <line x1="270" y1="80" x2="270" y2="290" stroke-dasharray="3 4"/>
+    <line x1="465" y1="80" x2="465" y2="290" stroke-dasharray="3 4"/>
+    <line x1="660" y1="80" x2="660" y2="290" stroke-dasharray="3 4"/>
+    <line x1="855" y1="80" x2="855" y2="290" stroke-dasharray="3 4"/>
+  </g>
+
+  <!-- Y Axis Labels -->
+  <text x="64" y="84"  text-anchor="end" class="axis">68</text>
+  <text x="64" y="136" text-anchor="end" class="axis">59</text>
+  <text x="64" y="189" text-anchor="end" class="axis">50</text>
+  <text x="64" y="241" text-anchor="end" class="axis">41</text>
+  <text x="64" y="294" text-anchor="end" class="axis">32</text>
+
+  <!-- X Axis Labels -->
+  <text x="75"  y="307" text-anchor="middle" class="axis">k=1</text>
+  <text x="270" y="307" text-anchor="middle" class="axis">k=10</text>
+  <text x="465" y="307" text-anchor="middle" class="axis">k=20</text>
+  <text x="660" y="307" text-anchor="middle" class="axis">k=30</text>
+  <text x="855" y="307" text-anchor="middle" class="axis">k=40</text>
+
+  <!-- Confidence Band (±2*sqrt(P)) revealed smoothly left-to-right -->
+  <g clip-path="url(#plotReveal)">
+    <polygon
+      points="75.0,143.7 95.0,144.2 115.0,150.5 135.0,154.7 155.0,160.8 175.0,161.4 195.0,155.8 215.0,153.9 235.0,149.9 255.0,149.3 275.0,148.2 295.0,148.0 315.0,153.4 335.0,150.7 355.0,149.3 375.0,148.2 395.0,153.5 415.0,158.5 435.0,160.8 455.0,162.0 475.0,161.2 495.0,161.5 515.0,160.5 535.0,162.9 555.0,162.7 575.0,162.6 595.0,165.3 615.0,161.9 635.0,161.9 655.0,160.4 675.0,163.7 695.0,167.1 715.0,169.3 735.0,170.8 755.0,170.3 775.0,170.8 795.0,172.9 815.0,176.1 835.0,177.8 855.0,174.9 855.0,210.8 835.0,213.7 815.0,212.0 795.0,208.8 775.0,206.7 755.0,206.3 735.0,206.8 715.0,205.3 695.0,203.2 675.0,199.8 655.0,196.5 635.0,198.0 615.0,198.1 595.0,201.6 575.0,198.9 555.0,199.2 535.0,199.4 515.0,197.2 495.0,198.3 475.0,198.1 455.0,199.1 435.0,198.2 415.0,196.1 395.0,191.4 375.0,186.5 355.0,188.1 335.0,190.0 315.0,193.3 295.0,188.6 275.0,189.8 255.0,192.0 235.0,194.0 215.0,199.6 195.0,203.6 175.0,211.9 155.0,214.7 135.0,213.2 115.0,215.3 95.0,218.6 75.0,234.5"
+      fill="url(#bandGrad)" stroke="#38bdf8" stroke-opacity="0.25" stroke-width="1"/>
+  </g>
+
+  <!-- Ground truth curve -->
+  <path
+    d="M 75.0 185.0 L 95.0 182.6 L 115.0 180.2 L 135.0 177.9 L 155.0 175.7 L 175.0 173.7 L 195.0 172.0 L 215.0 170.5 L 235.0 169.2 L 255.0 168.3 L 275.0 167.8 L 295.0 167.5 L 315.0 167.6 L 335.0 168.0 L 355.0 168.8 L 375.0 169.9 L 395.0 171.3 L 415.0 172.9 L 435.0 174.8 L 455.0 176.9 L 475.0 179.1 L 495.0 181.5 L 515.0 183.9 L 535.0 186.4 L 555.0 188.8 L 575.0 191.1 L 595.0 193.4 L 615.0 195.4 L 635.0 197.3 L 655.0 198.9 L 675.0 200.3 L 695.0 201.3 L 715.0 202.0 L 735.0 202.4 L 755.0 202.5 L 775.0 202.2 L 795.0 201.6 L 815.0 200.6 L 835.0 199.4 L 855.0 197.8"
+    fill="none" stroke="#22c55e" stroke-width="2" stroke-dasharray="5 4" opacity="0.85"/>
+
+  <!-- Noisy Sensor Polyline (faint connecting line) -->
+  <path
+    d="M 75.0 193.2 L 95.0 166.1 L 115.0 187.4 L 135.0 188.0 L 155.0 205.5 L 175.0 180.6 L 195.0 136.3 L 215.0 156.9 L 235.0 136.0 L 255.0 160.4 L 275.0 155.1 L 295.0 161.6 L 315.0 221.1 L 335.0 140.6 L 355.0 152.6 L 375.0 153.9 L 395.0 225.5 L 415.0 228.9 L 435.0 203.4 L 455.0 191.9 L 475.0 169.3 L 495.0 183.0 L 515.0 167.2 L 535.0 207.0 L 555.0 178.9 L 575.0 178.5 L 595.0 214.6 L 615.0 140.3 L 635.0 179.4 L 655.0 160.5 L 675.0 220.2 L 695.0 225.0 L 715.0 213.1 L 735.0 205.8 L 755.0 182.2 L 775.0 194.2 L 795.0 215.9 L 815.0 231.3 L 835.0 216.1 L 855.0 158.7"
+    fill="none" stroke="#fb7185" stroke-width="1.2" opacity="0.32"/>
+
+  <!-- Noisy Sensor Points -->
+  <g fill="#fb7185" opacity="0.88">
+    <circle cx="75.0" cy="193.2" r="3"/><circle cx="95.0" cy="166.1" r="3"/><circle cx="115.0" cy="187.4" r="3"/><circle cx="135.0" cy="188.0" r="3"/>
+    <circle cx="155.0" cy="205.5" r="3"/><circle cx="175.0" cy="180.6" r="3"/><circle cx="195.0" cy="136.3" r="3"/><circle cx="215.0" cy="156.9" r="3"/>
+    <circle cx="235.0" cy="136.0" r="3"/><circle cx="255.0" cy="160.4" r="3"/><circle cx="275.0" cy="155.1" r="3"/><circle cx="295.0" cy="161.6" r="3"/>
+    <circle cx="315.0" cy="221.1" r="3"/><circle cx="335.0" cy="140.6" r="3"/><circle cx="355.0" cy="152.6" r="3"/><circle cx="375.0" cy="153.9" r="3"/>
+    <circle cx="395.0" cy="225.5" r="3"/><circle cx="415.0" cy="228.9" r="3"/><circle cx="435.0" cy="203.4" r="3"/><circle cx="455.0" cy="191.9" r="3"/>
+    <circle cx="475.0" cy="169.3" r="3"/><circle cx="495.0" cy="183.0" r="3"/><circle cx="515.0" cy="167.2" r="3"/><circle cx="535.0" cy="207.0" r="3"/>
+    <circle cx="555.0" cy="178.9" r="3"/><circle cx="575.0" cy="178.5" r="3"/><circle cx="595.0" cy="214.6" r="3"/><circle cx="615.0" cy="140.3" r="3"/>
+    <circle cx="635.0" cy="179.4" r="3"/><circle cx="655.0" cy="160.5" r="3"/><circle cx="675.0" cy="220.2" r="3"/><circle cx="695.0" cy="225.0" r="3"/>
+    <circle cx="715.0" cy="213.1" r="3"/><circle cx="735.0" cy="205.8" r="3"/><circle cx="755.0" cy="182.2" r="3"/><circle cx="775.0" cy="194.2" r="3"/>
+    <circle cx="795.0" cy="215.9" r="3"/><circle cx="815.0" cy="231.3" r="3"/><circle cx="835.0" cy="216.1" r="3"/><circle cx="855.0" cy="158.7" r="3"/>
+  </g>
+
+  <!-- Animated Kalman Filtered Curve -->
+  <path id="kalmanCurve" class="kalman-draw"
+    d="M 75.0 189.1 L 95.0 181.4 L 115.0 182.9 L 135.0 184.0 L 155.0 187.8 L 175.0 186.7 L 195.0 179.7 L 215.0 176.8 L 235.0 172.0 L 255.0 170.7 L 275.0 169.0 L 295.0 168.3 L 315.0 173.4 L 335.0 170.3 L 355.0 168.7 L 375.0 167.4 L 395.0 172.5 L 415.0 177.3 L 435.0 179.5 L 455.0 180.5 L 475.0 179.6 L 495.0 179.9 L 515.0 178.9 L 535.0 181.1 L 555.0 181.0 L 575.0 180.8 L 595.0 183.5 L 615.0 180.0 L 635.0 180.0 L 655.0 178.4 L 675.0 181.7 L 695.0 185.1 L 715.0 187.3 L 735.0 188.8 L 755.0 188.3 L 775.0 188.7 L 795.0 190.9 L 815.0 194.0 L 835.0 195.8 L 855.0 192.9"
+    fill="none" stroke="url(#kalmanStroke)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" filter="url(#glow)"/>
+
+  <!-- Live Scanning Head along Kalman Curve -->
+  <circle r="5" fill="#f0f9ff" filter="url(#glow)">
+    <animateMotion dur="7.5s" repeatCount="indefinite" keyPoints="0;1;1;0" keyTimes="0;0.68;0.92;1" calcMode="linear">
+      <mpath href="#kalmanCurve"/>
+    </animateMotion>
+  </circle>
+  <circle r="11" fill="none" stroke="#38bdf8" stroke-width="1.5">
+    <animateMotion dur="7.5s" repeatCount="indefinite" keyPoints="0;1;1;0" keyTimes="0;0.68;0.92;1" calcMode="linear">
+      <mpath href="#kalmanCurve"/>
+    </animateMotion>
+    <animate attributeName="r" values="5;14;5" dur="1.6s" repeatCount="indefinite"/>
+    <animate attributeName="opacity" values="0.9;0.1;0.9" dur="1.6s" repeatCount="indefinite"/>
+  </circle>
+
+  <!-- Bottom KPI Metric Bar -->
+  <g transform="translate(28, 322)">
+    <rect x="0" y="0" width="202" height="52" rx="10" fill="#111c30" stroke="#1e293b"/>
+    <text x="14" y="20" class="kpi-lbl">ERRO BRUTO (RMSE SENSOR)</text>
+    <text x="14" y="40" class="kpi-warn">4.40 unid.</text>
+
+    <rect x="214" y="0" width="202" height="52" rx="10" fill="#111c30" stroke="#1e293b"/>
+    <text x="228" y="20" class="kpi-lbl">ERRO FILTRADO (KALMAN)</text>
+    <text x="228" y="40" class="kpi-cyan">1.59 unid.</text>
+
+    <rect x="428" y="0" width="202" height="52" rx="10" fill="#0d2622" stroke="#115e59"/>
+    <text x="442" y="20" class="kpi-lbl">REDUÇÃO REAL DE ERRO</text>
+    <text x="442" y="40" class="kpi-good">-63.8%</text>
+
+    <rect x="642" y="0" width="202" height="52" rx="10" fill="#111c30" stroke="#1e293b"/>
+    <text x="656" y="20" class="kpi-lbl">CONVERGÊNCIA (K_∞ / √P)</text>
+    <text x="656" y="40" class="kpi-val">K = 0.078 | ±1.54</text>
+  </g>
+</svg>

@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 340" width="900" height="340" role="img" aria-label="Comparativo animado do efeito das variáveis Q e R em uma mudança brusca do sinal">
+  <defs>
+    <linearGradient id="tBg" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#0b1220"/>
+      <stop offset="100%" stop-color="#0f172a"/>
+    </linearGradient>
+    <filter id="tGlow" x="-25%" y="-25%" width="150%" height="150%">
+      <feGaussianBlur stdDeviation="2.2" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <style>
+    .th1 { font: 700 16px 'Segoe UI', system-ui, sans-serif; fill: #f1f5f9; }
+    .tsub { font: 400 12px 'Segoe UI', system-ui, sans-serif; fill: #94a3b8; }
+    .tax { font: 500 11px 'JetBrains Mono', ui-monospace, monospace; fill: #64748b; }
+    .tleg { font: 600 11.5px 'Segoe UI', system-ui, sans-serif; fill: #e2e8f0; }
+    .tnote { font: 600 11px 'Segoe UI', system-ui, sans-serif; fill: #94a3b8; }
+
+    .draw-fast   { stroke-dasharray: 980; stroke-dashoffset: 980; animation: drawLine 8s ease-in-out infinite; }
+    .draw-bal    { stroke-dasharray: 980; stroke-dashoffset: 980; animation: drawLine 8s ease-in-out infinite; }
+    .draw-smooth { stroke-dasharray: 980; stroke-dashoffset: 980; animation: drawLine 8s ease-in-out infinite; }
+
+    @keyframes drawLine {
+      0%   { stroke-dashoffset: 980; }
+      65%  { stroke-dashoffset: 0; }
+      90%  { stroke-dashoffset: 0; }
+      100% { stroke-dashoffset: 980; }
+    }
+  </style>
+
+  <rect x="0.75" y="0.75" width="898.5" height="338.5" rx="16" fill="url(#tBg)" stroke="#1e293b" stroke-width="1.5"/>
+
+  <text x="28" y="34" class="th1">Guia Visual de Sintonia: Como Q e R Mudam o Comportamento do Filtro</text>
+  <text x="28" y="53" class="tsub">Resposta a um degrau real (20 → 60) com ruído de sensor • Compare velocidade de reação vs. suavização</text>
+
+  <!-- Grid -->
+  <g stroke="#1e293b" stroke-width="1">
+    <line x1="65" y1="80"  x2="855" y2="80"/>
+    <line x1="65" y1="118.6" x2="855" y2="118.6" stroke="#334155" stroke-dasharray="4 4"/>
+    <line x1="65" y1="170" x2="855" y2="170"/>
+    <line x1="65" y1="221.4" x2="855" y2="221.4" stroke="#334155" stroke-dasharray="4 4"/>
+    <line x1="65" y1="260" x2="855" y2="260" stroke="#334155"/>
+    <line x1="65" y1="80"  x2="65"  y2="260" stroke="#334155"/>
+    <line x1="381" y1="80" x2="381" y2="260" stroke="#475569" stroke-dasharray="3 4"/>
+  </g>
+
+  <text x="54" y="84"  text-anchor="end" class="tax">75</text>
+  <text x="54" y="122" text-anchor="end" class="tax">60</text>
+  <text x="54" y="174" text-anchor="end" class="tax">40</text>
+  <text x="54" y="225" text-anchor="end" class="tax">20</text>
+  <text x="54" y="264" text-anchor="end" class="tax">5</text>
+  <text x="386" y="94" class="tnote" style="fill:#cbd5e1">⚡ Salto real do sinal</text>
+
+  <!-- Step Ground Truth -->
+  <path
+    d="M 65.0 221.4 L 358.4 221.4 L 381.0 118.6 L 855.0 118.6"
+    fill="none" stroke="#64748b" stroke-width="1.8" stroke-dasharray="5 4"/>
+
+  <!-- Noisy Sensor Dots -->
+  <g fill="#94a3b8" opacity="0.55">
+    <circle cx="65.0" cy="240.0" r="2.6"/><circle cx="87.6" cy="218.4" r="2.6"/><circle cx="110.1" cy="225.0" r="2.6"/><circle cx="132.7" cy="227.6" r="2.6"/>
+    <circle cx="155.3" cy="209.0" r="2.6"/><circle cx="177.9" cy="220.6" r="2.6"/><circle cx="200.4" cy="225.0" r="2.6"/><circle cx="223.0" cy="198.3" r="2.6"/>
+    <circle cx="245.6" cy="227.8" r="2.6"/><circle cx="268.1" cy="237.7" r="2.6"/><circle cx="290.7" cy="239.1" r="2.6"/><circle cx="313.3" cy="228.2" r="2.6"/>
+    <circle cx="335.9" cy="213.0" r="2.6"/><circle cx="358.4" cy="210.5" r="2.6"/><circle cx="381.0" cy="103.9" r="2.6"/><circle cx="403.6" cy="94.8" r="2.6"/>
+    <circle cx="426.1" cy="96.4" r="2.6"/><circle cx="448.7" cy="110.0" r="2.6"/><circle cx="471.3" cy="101.1" r="2.6"/><circle cx="493.9" cy="109.7" r="2.6"/>
+    <circle cx="516.4" cy="125.4" r="2.6"/><circle cx="539.0" cy="107.4" r="2.6"/><circle cx="561.6" cy="117.2" r="2.6"/><circle cx="584.1" cy="120.7" r="2.6"/>
+    <circle cx="606.7" cy="92.1" r="2.6"/><circle cx="629.3" cy="107.9" r="2.6"/><circle cx="651.9" cy="124.2" r="2.6"/><circle cx="674.4" cy="118.9" r="2.6"/>
+    <circle cx="697.0" cy="87.5" r="2.6"/><circle cx="719.6" cy="121.1" r="2.6"/><circle cx="742.1" cy="108.3" r="2.6"/><circle cx="764.7" cy="109.8" r="2.6"/>
+    <circle cx="787.3" cy="111.2" r="2.6"/><circle cx="809.9" cy="110.2" r="2.6"/><circle cx="832.4" cy="124.1" r="2.6"/><circle cx="855.0" cy="123.9" r="2.6"/>
+  </g>
+
+  <!-- Curve 1: Fast (High Q, Low R) - Amber -->
+  <path class="draw-fast"
+    d="M 65.0 237.1 L 87.6 223.0 L 110.1 224.5 L 132.7 226.8 L 155.3 213.5 L 177.9 218.8 L 200.4 223.4 L 223.0 204.5 L 245.6 222.0 L 268.1 233.7 L 290.7 237.8 L 313.3 230.6 L 335.9 217.4 L 358.4 212.2 L 381.0 131.0 L 403.6 103.8 L 426.1 98.3 L 448.7 107.1 L 471.3 102.6 L 493.9 107.9 L 516.4 121.0 L 539.0 110.8 L 561.6 115.6 L 584.1 119.4 L 606.7 98.9 L 629.3 105.7 L 651.9 119.6 L 674.4 119.1 L 697.0 95.4 L 719.6 114.7 L 742.1 109.9 L 764.7 109.8 L 787.3 110.9 L 809.9 110.4 L 832.4 120.7 L 855.0 123.1"
+    fill="none" stroke="#f59e0b" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" opacity="0.9"/>
+
+  <!-- Curve 2: Balanced - Cyan/Green -->
+  <path class="draw-bal"
+    d="M 65.0 231.0 L 87.6 226.4 L 110.1 226.0 L 132.7 226.4 L 155.3 222.2 L 177.9 221.8 L 200.4 222.5 L 223.0 217.1 L 245.6 219.5 L 268.1 223.4 L 290.7 226.9 L 313.3 227.2 L 335.9 224.1 L 358.4 221.1 L 381.0 195.7 L 403.6 173.8 L 426.1 157.0 L 448.7 146.8 L 471.3 136.9 L 493.9 131.0 L 516.4 129.8 L 539.0 124.9 L 561.6 123.3 L 584.1 122.7 L 606.7 116.1 L 629.3 114.3 L 651.9 116.4 L 674.4 117.0 L 697.0 110.6 L 719.6 112.9 L 742.1 111.9 L 764.7 111.4 L 787.3 111.4 L 809.9 111.1 L 832.4 113.9 L 855.0 116.1"
+    fill="none" stroke="#34d399" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" filter="url(#tGlow)"/>
+
+  <!-- Curve 3: Heavy Smooth (Low Q, High R) - Violet -->
+  <path class="draw-smooth"
+    d="M 65.0 228.6 L 87.6 225.8 L 110.1 225.6 L 132.7 226.0 L 155.3 223.3 L 177.9 223.0 L 200.4 223.2 L 223.0 220.5 L 245.6 221.2 L 268.1 222.7 L 290.7 224.1 L 313.3 224.4 L 335.9 223.6 L 358.4 222.7 L 381.0 214.8 L 403.6 207.2 L 426.1 200.5 L 448.7 195.2 L 471.3 189.9 L 493.9 185.5 L 516.4 182.4 L 539.0 178.5 L 561.6 175.5 L 584.1 172.8 L 606.7 169.0 L 629.3 166.1 L 651.9 164.2 L 674.4 162.2 L 697.0 158.9 L 719.6 157.3 L 742.1 155.2 L 764.7 153.3 L 787.3 151.6 L 809.9 149.9 L 832.4 148.8 L 855.0 147.8"
+    fill="none" stroke="#a78bfa" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Bottom Legend Cards -->
+  <g transform="translate(28, 276)">
+    <rect x="0" y="0" width="272" height="48" rx="9" fill="#1b182c" stroke="#6d28d9" stroke-opacity="0.7"/>
+    <line x1="14" y1="18" x2="36" y2="18" stroke="#a78bfa" stroke-width="3" stroke-linecap="round"/>
+    <text x="44" y="22" class="tleg">Suavização Forte (Q baixo, R alto)</text>
+    <text x="14" y="38" class="tnote">Quase sem ruído, mas reage devagar a saltos</text>
+
+    <rect x="286" y="0" width="272" height="48" rx="9" fill="#0d2420" stroke="#059669" stroke-opacity="0.8"/>
+    <line x1="300" y1="18" x2="322" y2="18" stroke="#34d399" stroke-width="3" stroke-linecap="round"/>
+    <text x="330" y="22" class="tleg">Equilibrado (Q e R balanceados)</text>
+    <text x="300" y="38" class="tnote">Melhor compromisso: acompanha e suaviza</text>
+
+    <rect x="572" y="0" width="272" height="48" rx="9" fill="#261c0f" stroke="#d97706" stroke-opacity="0.8"/>
+    <line x1="586" y1="18" x2="608" y2="18" stroke="#f59e0b" stroke-width="3" stroke-linecap="round"/>
+    <text x="616" y="22" class="tleg">Resposta Rápida (Q alto, R baixo)</text>
+    <text x="586" y="38" class="tnote">Sobe na hora, porém passa mais ruído</text>
+  </g>
+</svg>
